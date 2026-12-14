@@ -10,7 +10,8 @@
 const CONFIG = {
   WEBHOOK_URL: '',          // Slack incoming webhook for #client-upsells
   DRY_RUN: true,            // true = log only. Set false when Ema says go.
-  QUIET_DAYS: 7,            // after going live, only dips + Monday digest for this many days
+  TEST_CLIENT: 'Ascentia Academy',  // used by testOneClient()
+  QUIET_DAYS: 7,           // after going live, only dips + Monday digest for this many days
   MAX_POSTS_PER_RUN: 12,    // max client messages per run, the rest wait for the next run
   CLIENTS_TAB: 'Clients',
   SETTINGS_TAB: 'Settings',
@@ -37,6 +38,9 @@ const STAGE_HINT = {
 
 function runDaily() { run_({ dry: CONFIG.DRY_RUN, quiet: null }); }
 function previewAll() { run_({ dry: true, quiet: false }); }
+// One-time REAL post for one client (TEST_CLIENT). Posts to Slack with a [TEST] tag.
+// Does not save anything to memory, so it never affects the real run.
+function testOneClient() { run_({ dry: false, quiet: false, test: true, only: CONFIG.TEST_CLIENT }); }
 
 function run_(opts) {
   const ss = SpreadsheetApp.getActive();
@@ -64,7 +68,7 @@ function run_(opts) {
           `Yellow left alone turns Red. Open the If-Then Playbook and fix the first blocker today.`,
           '-' + prev + '-' + c.Health + '-' + fmt_(today));
       }
-      if (!opts.dry) props.setProperty(name + '|health', c.Health);
+      if (!opts.dry && !opts.test) props.setProperty(name + '|health', c.Health);
     }
 
     // 2. Churn risk: Red 14+ days or Yellow 21+ days
@@ -105,7 +109,7 @@ function run_(opts) {
       add('milestone-up', 9999, `:tada: Moved up to ${c.Milestone}. Log the win in the tracker and celebrate it in Slack.` +
         (ms === 5 ? ` First sale: nothing to sell yet, just deliver.` : ''), '-' + ms);
     }
-    if (ms && !opts.dry) props.setProperty(name + '|ms', String(ms));
+    if (ms && !opts.dry && !opts.test) props.setProperty(name + '|ms', String(ms));
     if (c.Health === 'Green' && day >= cfg.rgaAfter) {
       if (notAsked('Referral')) {
         add('rga-referral', 7,
@@ -165,7 +169,7 @@ function run_(opts) {
       text: digest_(clients, cfg, today) });
   }
 
-  post_(alerts, props, today, opts);
+  post_(opts.only ? alerts.filter(a => a.client === opts.only) : alerts, props, today, opts);
 }
 
 function digest_(clients, cfg, today) {
@@ -215,8 +219,8 @@ function post_(alerts, props, today, opts) {
   const now = messages.slice(0, CONFIG.MAX_POSTS_PER_RUN);
   const waiting = messages.length - now.length;
   now.forEach(m => {
-    send_(m.text, opts.dry);
-    if (!opts.dry) m.items.forEach(a => props.setProperty('sent|' + a.key, today.toISOString()));
+    send_(opts.test ? ':test_tube: *[TEST, ignore]* ' + m.text : m.text, opts.dry);
+    if (!opts.dry && !opts.test) m.items.forEach(a => props.setProperty('sent|' + a.key, today.toISOString()));
   });
   if (waiting > 0) send_(`+${waiting} more clients waiting. They post on the next run.`, opts.dry);
   Logger.log(`${now.length} messages ${opts.dry ? '(dry run, nothing sent)' : 'sent'}` +
