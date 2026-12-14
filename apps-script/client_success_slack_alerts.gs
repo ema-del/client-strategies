@@ -16,7 +16,13 @@ const CONFIG = {
   SETTINGS_TAB: 'Settings',
 };
 
-const QUIET_TYPES = ['dip', 'digest'];
+const QUIET_TYPES = ['dip', 'digest', 'milestone-up'];
+
+// Run once before going live: wipes the script's memory (what it already sent, last health/milestone)
+function resetMemory() {
+  PropertiesService.getScriptProperties().deleteAllProperties();
+  Logger.log('Memory cleared.');
+}
 
 // If-Then Playbook hints per milestone (from the Accelerator Client Journey board)
 const STAGE_HINT = {
@@ -93,7 +99,13 @@ function run_(opts) {
 
     // 5. RGAs only when Green and 30+ days. Order: referral, then testimonial, then review.
     const notAsked = f => /not asked/i.test(String(c[f]));
-    if (ms >= 5) add('first-sale', 9999, `:tada: Hit ${c.Milestone}. Log the win in the tracker and celebrate it in Slack.`);
+    // Wins: only when the milestone moves up since the last run (no stale celebrations)
+    const prevMs = Number(props.getProperty(name + '|ms'));
+    if (prevMs && ms > prevMs) {
+      add('milestone-up', 9999, `:tada: Moved up to ${c.Milestone}. Log the win in the tracker and celebrate it in Slack.` +
+        (ms === 5 ? ` First sale: nothing to sell yet, just deliver.` : ''), '-' + ms);
+    }
+    if (ms && !opts.dry) props.setProperty(name + '|ms', String(ms));
     if (c.Health === 'Green' && day >= cfg.rgaAfter) {
       if (notAsked('Referral')) {
         add('rga-referral', 7,
