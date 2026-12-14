@@ -2,15 +2,21 @@
  * Pacow Client Success Tracker -> Slack alerts (#client-upsells)
  * Accelerator clients only. Course clients are skipped.
  *
- * Setup: see apps-script/README.md. Starts in DRY_RUN (logs only, posts nothing).
+ * - One Slack message per client per run (all of that client's alerts together).
+ * - Quiet first week after going live: only health dips and the Monday digest post.
+ * - previewAll(): shows everything it would post once the quiet week is over. Never posts.
+ * - Starts in DRY_RUN (logs only, posts nothing).
  */
 const CONFIG = {
   WEBHOOK_URL: '',          // Slack incoming webhook for #client-upsells
   DRY_RUN: true,            // true = log only. Set false when Ema says go.
-  MAX_POSTS_PER_RUN: 15,    // extra alerts roll into one "+N more" line
+  QUIET_DAYS: 7,            // after going live, only dips + Monday digest for this many days
+  MAX_POSTS_PER_RUN: 12,    // max client messages per run, the rest wait for the next run
   CLIENTS_TAB: 'Clients',
   SETTINGS_TAB: 'Settings',
 };
+
+const QUIET_TYPES = ['dip', 'digest'];
 
 // If-Then Playbook hints per milestone (from the Accelerator Client Journey board)
 const STAGE_HINT = {
@@ -23,7 +29,10 @@ const STAGE_HINT = {
   7: 'Spend recovered but not ROI positive yet. Open the If-Then Playbook.',
 };
 
-function runDaily() {
+function runDaily() { run_({ dry: CONFIG.DRY_RUN, quiet: null }); }
+function previewAll() { run_({ dry: true, quiet: false }); }
+
+function run_(opts) {
   const ss = SpreadsheetApp.getActive();
   const cfg = readSettings_(ss);
   const clients = readClients_(ss).filter(c =>
@@ -35,19 +44,21 @@ function runDaily() {
   clients.forEach(c => {
     const name = c.Client, day = Number(c['Day #']) || 0;
     const ms = parseInt(String(c.Milestone), 10) || 0;
-    const add = (type, cooldownDays, text) =>
-      alerts.push({ key: name + '|' + type, cooldownDays, text });
+    const add = (type, cooldownDays, text, keySuffix) =>
+      alerts.push({ key: name + '|' + type + (keySuffix || ''), type, client: name,
+        csm: c.CSM, head: `${c.Milestone || 'no milestone'}, day ${day}`, cooldownDays, text });
 
     // 1. Health dip (change since last run)
     const rank = { Green: 0, Yellow: 1, Red: 2 };
     const prev = props.getProperty(name + '|health');
     if (c.Health) {
       if (prev && rank[c.Health] > rank[prev]) {
-        add('dip-' + prev + '-' + c.Health + '-' + fmt_(today), 9999,
-          `:chart_with_downwards_trend: *${name}* dropped from ${prev} to ${c.Health}.\n` +
-          `Yellow left alone turns Red. Open the If-Then Playbook and fix the first blocker today.`);
+        add('dip', 9999,
+          `:chart_with_downwards_trend: Dropped from ${prev} to ${c.Health}. ` +
+          `Yellow left alone turns Red. Open the If-Then Playbook and fix the first blocker today.`,
+          '-' + prev + '-' + c.Health + '-' + fmt_(today));
       }
-      props.setProperty(name + '|health', c.Health);
+      if (!opts.dry) props.setProperty(name + '|health', c.Health);
     }
 
     // 2. Churn risk: Red 14+ days or Yellow 21+ days
@@ -56,72 +67,72 @@ function runDaily() {
     if ((c.Health === 'Red' && days >= cfg.churnRed) ||
         (c.Health === 'Yellow' && days >= cfg.churnYellow)) {
       add('churn', 7,
-        `:rotating_light: *${name}* (${c.CSM}) has been ${c.Health} for ${days} days. Churn risk.\n` +
-        `Milestone: ${c.Milestone}, day ${day}. ${c['Next steps'] ? 'Last note: ' + c['Next steps'] : ''}\n` +
-        `Book a call this week and write down what is blocking them.`);
+        `:rotating_light: ${c.Health} for ${days} days. Churn risk.` +
+        (c['Next steps'] ? `\nLast note: ${c['Next steps']}` : '') +
+        `\nBook a call this week and write down what is blocking them.`);
     }
 
     // 3. Stage behind schedule (Progress column already compares Day # to the Guide tab)
     if (c.Progress === 'Red' || c.Progress === 'Yellow') {
       add('stage-' + c.Progress, 7,
-        `${c.Progress === 'Red' ? ':red_circle:' : ':large_yellow_circle:'} *${name}* is behind on *${c.Milestone}* ` +
-        `(day ${day}, progress ${c.Progress}).\n${STAGE_HINT[ms] || ''}`);
+        `${c.Progress === 'Red' ? ':red_circle:' : ':large_yellow_circle:'} Behind on ${c.Milestone} ` +
+        `(progress ${c.Progress}). ${STAGE_HINT[ms] || ''}`);
     }
 
     // 4. Ads not live: still on milestone 1-2 after 21 days
+    const end = parseDate_(c['End date']);
+    const left = end ? Math.round((end - today) / 864e5) : null;
     if (ms > 0 && ms < 3 && day > 21) {
       add('ads-not-live', 3,
-        `:hourglass_flowing_sand: *${name}*: ads still not live (day ${day}). Chase the blocker.\n` +
+        `:hourglass_flowing_sand: Ads still not live. Chase the blocker.\n` +
         `• On us: fix it today and tell them: "On us: [what's happening], ads go live on [date]."\n` +
-        `• On them: tag them with what we need and a date. Their graduation is still on ${fmtDate_(parseDate_(c['End date']))}.\n` +
-        `Add the tag ads-live the day ads launch.`);
+        `• On them: tag them with what we need and a date. ` +
+        (left !== null && left >= 0 ? `Their graduation is still on ${fmtDate_(end)}.` : `Their end date has passed, set a new one.`) +
+        `\nAdd the tag ads-live the day ads launch.`);
     }
 
-    // 5. RGAs
+    // 5. RGAs only when Green and 30+ days. Order: referral, then testimonial, then review.
     const notAsked = f => /not asked/i.test(String(c[f]));
-    if (ms >= 5) {
-      add('first-sale', 9999,
-        `:tada: *${name}* has hit ${c.Milestone}. Log the win in the tracker and celebrate it in Slack.`);
-    }
-    // RGAs only when Green and 30+ days. Order: referral, then testimonial, then review.
+    if (ms >= 5) add('first-sale', 9999, `:tada: Hit ${c.Milestone}. Log the win in the tracker and celebrate it in Slack.`);
     if (c.Health === 'Green' && day >= cfg.rgaAfter) {
       if (notAsked('Referral')) {
         add('rga-referral', 7,
-          `:star: *${name}* is Green and ${day} days in. Ask for a *referral* now.\n` +
+          `:star: Green and ${day} days in. Ask for a *referral* now.\n` +
           `Ask: "Who do you know who could use paid ads to scale?" Get the name, put it in Next steps, follow up in 1-2 weeks.`);
       } else if (notAsked('Testimonial')) {
         add('rga-testimonial', 7,
-          `:star: *${name}* is Green and referral is done. Ask for a *testimonial* on the next call.\n` +
+          `:star: Green and referral is done. Ask for a *testimonial* on the next call.\n` +
           `Record at the end of the call: where were you before, where are you now, what else changed?`);
       } else if (notAsked('Review')) {
-        add('rga-review', 7,
-          `:star: *${name}* is Green and referral + testimonial are done. Ask for a *review* now.`);
+        add('rga-review', 7, `:star: Green and referral + testimonial are done. Ask for a *review* now.`);
       }
     }
 
-    // 6. Renewals and upsells (days to end date)
-    const end = parseDate_(c['End date']);
+    // 6. Contract dates: ended but still Active, renewals, upsells
     if (end) {
-      const left = Math.round((end - today) / 864e5);
       const renewed = /renew/i.test(String(c.Renewal));
-      if (!renewed && left <= cfg.renewalYellow && left > cfg.renewalRed) {
+      if (left < 0) {
+        add('contract-ended', 14,
+          `:calendar: Contract ended ${fmtDate_(end)} (${-left} days ago) but they are still Active. ` +
+          `Renew them, or mark them Inactive in the tracker.`);
+      }
+      if (!renewed && left >= 0 && left <= cfg.renewalYellow && left > cfg.renewalRed) {
         add('renewal-yellow', 9999,
-          `:repeat: *${name}*: ${left} days left (ends ${fmtDate_(end)}). Time to book the Strategy Review.\n` +
+          `:repeat: ${left} days left (ends ${fmtDate_(end)}). Time to book the Strategy Review.\n` +
           `Send the 3 questions. Collect the proof: profitable weeks, steady cost per call. Pick Green, Yellow or Red before the call.`);
       }
-      if (!renewed && left <= cfg.renewalRed && left >= 0) {
+      if (!renewed && left >= 0 && left <= cfg.renewalRed) {
         add('renewal-red', 5,
-          `:alarm_clock: *${name}*: only ${left} days left (ends ${fmtDate_(end)}). Strategy Review booked? If not, book it today.`);
+          `:alarm_clock: Only ${left} days left (ends ${fmtDate_(end)}). Strategy Review booked? If not, book it today.`);
       }
-      if (/extended/i.test(String(c.Offer)) && left <= 30 && left >= 0) {
+      if (/extended/i.test(String(c.Offer)) && left >= 0 && left <= 30) {
         add('extended-end', 9999,
-          `:repeat: *${name}* is in an extension that ends in ${left} days. Book the Keep Momentum call ` +
+          `:repeat: Extension ends in ${left} days. Book the Keep Momentum call ` +
           `(or a wrap-up call if the guarantee was not hit because of us).`);
       }
     }
     if (day >= 85 && day <= 95) {
-      add('day90', 9999,
-        `:speech_balloon: *${name}* is around day 90. Sales says it once: there is a Strategy Review to plan what's next.`);
+      add('day90', 9999, `:speech_balloon: Around day 90. Sales says it once: there is a Strategy Review to plan what's next.`);
     }
   });
 
@@ -131,15 +142,18 @@ function runDaily() {
   Object.keys(load).forEach(csm => {
     const max = cfg.max[csm];
     if (max && load[csm] > max) {
-      alerts.push({ key: 'capacity|' + csm, cooldownDays: 14,
+      alerts.push({ key: 'capacity|' + csm, type: 'capacity', client: null, cooldownDays: 14,
         text: `:balance_scale: *${csm}* has ${load[csm]} Accelerator clients (max ${max}). Move some to a CSM with room.` });
     }
   });
 
   // 8. Monday digest
-  if (today.getDay() === 1) alerts.unshift({ key: 'digest|' + fmt_(today), cooldownDays: 9999, text: digest_(clients, cfg, today) });
+  if (today.getDay() === 1 || opts.dry && opts.quiet === false) {
+    alerts.unshift({ key: 'digest|' + fmt_(today), type: 'digest', client: null, cooldownDays: 9999,
+      text: digest_(clients, cfg, today) });
+  }
 
-  post_(alerts, props, today);
+  post_(alerts, props, today, opts);
 }
 
 function digest_(clients, cfg, today) {
@@ -148,31 +162,57 @@ function digest_(clients, cfg, today) {
     const s = parseDate_(c['Health since']); const d = s ? Math.floor((today - s) / 864e5) : 0;
     return (c.Health === 'Red' && d >= cfg.churnRed) || (c.Health === 'Yellow' && d >= cfg.churnYellow);
   }).map(c => c.Client);
-  const renewals = clients.filter(c => { const e = parseDate_(c['End date']); return e && (e - today) / 864e5 <= cfg.renewalYellow && e >= today; })
+  const renewals = clients.filter(c => { const e = parseDate_(c['End date']); return e && e >= today && (e - today) / 864e5 <= cfg.renewalYellow; })
     .map(c => c.Client);
+  const ended = clients.filter(c => { const e = parseDate_(c['End date']); return e && e < today; }).map(c => c.Client);
   return `:clipboard: *Monday client success*\n` +
     `Accelerator clients: ${clients.length} (Green ${by('Green')}, Yellow ${by('Yellow')}, Red ${by('Red')})\n` +
     `Churn risks: ${risks.join(', ') || 'none'}\n` +
-    `Renewals in the next ${cfg.renewalYellow} days: ${renewals.join(', ') || 'none'}`;
+    `Renewals in the next ${cfg.renewalYellow} days: ${renewals.join(', ') || 'none'}\n` +
+    `Contract ended, still Active: ${ended.join(', ') || 'none'}`;
 }
 
-function post_(alerts, props, today) {
-  const fresh = alerts.filter(a => {
+function post_(alerts, props, today, opts) {
+  // Quiet period: starts the first time it runs live
+  let quiet = opts.quiet;
+  if (quiet === null) {
+    let start = props.getProperty('liveSince');
+    if (!start && !opts.dry) { start = today.toISOString(); props.setProperty('liveSince', start); }
+    quiet = !start || (today - new Date(start)) / 864e5 < CONFIG.QUIET_DAYS;
+  }
+
+  let fresh = alerts.filter(a => {
     const last = props.getProperty('sent|' + a.key);
     return !last || (today - new Date(last)) / 864e5 >= a.cooldownDays;
   });
-  const now = fresh.slice(0, CONFIG.MAX_POSTS_PER_RUN);
-  const extra = fresh.length - now.length;
-  now.forEach(a => {
-    send_(a.text);
-    props.setProperty('sent|' + a.key, today.toISOString());
+  if (quiet) fresh = fresh.filter(a => QUIET_TYPES.indexOf(a.type) > -1);
+
+  // one message per client
+  const messages = [];
+  const byClient = {};
+  fresh.forEach(a => {
+    if (!a.client) { messages.push({ text: a.text, items: [a] }); return; }
+    if (!byClient[a.client]) {
+      byClient[a.client] = { items: [], head: `*${a.client}* (${a.csm}) · ${a.head}` };
+      messages.push(byClient[a.client]);
+    }
+    byClient[a.client].items.push(a);
   });
-  if (extra > 0) send_(`+${extra} more alerts waiting. They post on the next run.`);
-  Logger.log(`${now.length} alerts ${CONFIG.DRY_RUN ? '(dry run, nothing sent)' : 'sent'}`);
+  messages.forEach(m => { if (!m.text) m.text = m.head + '\n\n' + m.items.map(i => i.text).join('\n\n'); });
+
+  const now = messages.slice(0, CONFIG.MAX_POSTS_PER_RUN);
+  const waiting = messages.length - now.length;
+  now.forEach(m => {
+    send_(m.text, opts.dry);
+    if (!opts.dry) m.items.forEach(a => props.setProperty('sent|' + a.key, today.toISOString()));
+  });
+  if (waiting > 0) send_(`+${waiting} more clients waiting. They post on the next run.`, opts.dry);
+  Logger.log(`${now.length} messages ${opts.dry ? '(dry run, nothing sent)' : 'sent'}` +
+    `${quiet ? ' [quiet period: dips + digest only]' : ''}`);
 }
 
-function send_(text) {
-  if (CONFIG.DRY_RUN || !CONFIG.WEBHOOK_URL) { Logger.log('[DRY RUN] ' + text + '\n'); return; }
+function send_(text, dry) {
+  if (dry || !CONFIG.WEBHOOK_URL) { Logger.log('[DRY RUN] ' + text + '\n'); return; }
   UrlFetchApp.fetch(CONFIG.WEBHOOK_URL, {
     method: 'post', contentType: 'application/json',
     payload: JSON.stringify({ text }),
@@ -212,7 +252,7 @@ function parseDate_(v) {
   return new Date(y, mon, Number(m[1]));
 }
 const fmt_ = d => Utilities.formatDate(d, Session.getScriptTimeZone(), 'yyyy-MM-dd');
-const fmtDate_ = d => d ? Utilities.formatDate(d, Session.getScriptTimeZone(), 'd MMM yyyy') : '[graduation date]';
+const fmtDate_ = d => d ? Utilities.formatDate(d, Session.getScriptTimeZone(), 'd MMM yyyy') : '[date]';
 
 // Run once to schedule: every day around 9am
 function installTrigger() {
