@@ -1,0 +1,138 @@
+slug: facebook-ads-parents-vs-students
+h1: Facebook Ads for Education Brands: Should You Target Parents or Students?
+seo_title: Facebook Ads for Education: Target Parents or Students?
+meta: If the user is under 18, target the parent. If they're 18 or older, target the student. Here is how to write ads and funnels for each buyer.
+category: Guide
+sources: Parents vs Students: The Meta Ads Mistake Education Brands Keep Making
+short: If the user is under 18, target the parent. If they're 18 or older, target the student. Run one audience and one message per ad set. Parents buy outcome and safety. Students buy outcome and identity. Then keep the same message all the way through your funnel.
+cta_h: Want your funnel built for the right buyer?
+cta_p: Our free training shows how we build ads, pages and follow-up for education brands, step by step.
+===
+Almost every time a tutoring business, test prep company or education consultant brings us a lead quality problem, we find the same thing first. One ad is talking to two different buyers.
+
+Parents and students have different fears and different reasons to buy. Send one message to both and nobody receives a message built for them.
+
+## Ask who your buyer is and who your user is before you write a single ad
+
+The user and the buyer are often different people.
+
+Take an education consultant who helps teenagers get into Ivy League schools. The user is the teenager. They write the essays and attend the school. The buyer is the parent, who holds the budget.
+
+Answer this first, before messaging, funnels or offers. Everything downstream depends on it.
+
+## Under 18 means target the parent. 18 and over means target the student
+
+Use this rule when you're unsure:
+
+- **The user is younger than 18:** target parents. They have the budget and the authority to buy.
+- **The user is 18 or older:** target the student, even for something like MCAT or LSAT prep, since they're already in a bachelor's or master's program.
+- **One exception:** premed students over 18 usually have no disposable income yet. Target their parents, or split test parent versus student.
+
+Channels lean differently too. Organic content and TikTok ads lean toward students. Meta ads can go either way depending on your service. Private school and undergraduate services often work for both audiences.
+
+## Run one audience and one message per ad set
+
+Mixing buyers in one ad set confuses the algorithm about who your ideal customer is. That inflates your cost per lead and hurts lead quality.
+
+Here are two bad examples we see often:
+
+- An ad that says "one-on-one coaching and 24/7 virtual tutoring to help you graduate, students ages 15 to 21." That mixes parents with young adults, and "finish high school" doesn't call out anyone specific.
+- An ad that says "If you want to get into medical school, or if your son or daughter is working toward it, watch this." Two audiences, one ad.
+
+The fix is simple. If you have two audiences, such as ages 15 to 18 and 18 plus, build two separate ad sets. One targets parents. The other targets young adults.
+
+## What a strong parent ad looks like
+
+A strong parent ad calls out the buyer and names a fear or a wrong belief. Then it shows the outcome.
+
+One dyslexia tutor's ad opens with the mistake: parents still think sending a child to a tutoring center is the fastest way to remediate dyslexia. It names that misconception, agitates the problem and offers a better path.
+
+Then it shows proof of outcome: most families arrive with a child reading well below grade level, and 16 weeks later their teachers can't believe it's the same kid. It calls out the ICP directly ("Parents, if you have a kid with dyslexia...") and closes with a clear next step.
+
+## What a strong student ad looks like
+
+A strong student ad speaks to the student's own goal and calls out the trap they're in.
+
+An MCAT prep ad does this well: "Stop wasting time reading books for MCAT review. If you want 510+ or even 520, reading books alone won't get you there." It names the outcome directly and the habit that's holding them back. The call to action offers a four-month study plan.
+
+You can aim a similar service at parents of premeds too. That ad shows how one parent helped their daughter turn a rejection into an acceptance, because the parent is the one with the money.
+
+## Parents buy outcome and safety
+
+A parent wants to know their child will go from point A to point B. Their biggest fears are wasting money with nothing to show for it and being kept in the dark.
+
+Many tutors and test prep companies price by the hour. That makes sense to them. A parent doesn't care about the vehicle. They care about going from 95% to 100%, or from a B- to an A+.
+
+So skip the long pitch about your clever tutoring method. Everyone tutors. Talk about the transformation, then add safety, proof and statistics.
+
+Compare two ads. "Get into your dream school with guidance based on data-driven insights from our college admissions experts" says almost nothing. It doesn't even say whether it's for students or parents. "This is what 1,800+ Ivy League acceptances look like" gives a number a parent can trust.
+
+Numbers like these work well:
+
+- "We'll help 500+ students get into top 20 and Ivy League universities."
+- "Boost your child's test score by at least 10% in 30 days."
+- "95% of our students earn admission to one of their top three schools."
+
+One client runs a study abroad program for US parents who want to send their kids to South Korea for the summer. In 15 days of running ads, she closed $13,500, had 10+ more calls lined up, and was collecting deposits. Her ROI at that point was 10.26x.
+
+Her ad calls out who it's for ("top 20 universities, is your child doing enough to stand out?"). The copy is also longer on purpose. It explains what's included, such as a six-week academic immersion, university credits and 120 hours. That detail builds safety, which a parent needs before risking their child's summer.
+
+## Students buy outcome and identity
+
+Students want outcomes too. For anyone 18 and over, identity matters more than safety.
+
+Look at how a master's degree ad might read: "Study for 12 months, get hired, earn $130,000 or more to start, become a business manager." It pairs a number with the identity of being a manager.
+
+Make-money-online courses push identity even harder. Their ads show a rich lifestyle: supercars, nice dinners, rich company. Video titles speak to teenagers' aspirations, like "How Teenagers Can Make $1 Million."
+
+Older audiences respond to identity-adjacent outcomes too, like retiring early or creating a path for their kids.
+
+One of our clients helps international teachers get certified for a UK teaching qualification. The message speaks to what they want: better pay, a better school, more stability. Click-through rate ran above 1%, cost per lead and cost per booked call were both good, and the ads produced 43 booked calls.
+
+## Running the messages backwards drops your click-through rate and lead quality
+
+Two versions of this mistake cost money:
+
+- **Identity ads to parents.** Parents don't see numbers, safety or trust, so click-through rate and lead quality drop.
+- **Polished stat-heavy ads to students.** The message feels misaligned and the funnel loses money.
+
+## Keep the same message after the click
+
+Most brands fix the ad and leave the rest of the funnel the same for both audiences. That's where lead quality problems stay alive.
+
+The path runs like this: someone clicks the ad, submits a form, lands on a video sales letter that pre-sells the program, books a call, gets qualified, has the conversation and closes.
+
+Everything after the click should echo the ad. If the ad talked about identity and lifestyle for a student, the landing page, emails and SMS should too. If the ad was built on statistics for a parent, the funnel should stay on statistics and safety. A shift in tone creates a sense of mismatch, trust drops and close rates stay low.
+
+Here's what a parent-facing booking reminder can cover: support level, scholarship eligibility, the enrollment process, day-to-day operations, whether the program fits their child and what the next steps are. It's specific and safe. It's not "get to your $10,000 a month dream," which belongs in a make-money-online funnel.
+
+## Education ads need more trust than most niches
+
+A plumber can run an ad that says "get a quote," because the result is visible. You can see a fixed leak.
+
+Education is different. Going from A to Z can't be seen, touched or felt. It's vague by nature, so it needs more touch points and more trust.
+
+That's why we run video sales letter funnels. Standard marketing advice doesn't cover how fast you need to build confidence in this market.
+
+## Referral leads and Meta leads behave differently
+
+Referral leads close faster because someone already built the trust for you. A paid lead arrives without that.
+
+Once you start running ads, you find out your messaging and sales process only worked on easy referral leads. You need to build the trust yourself, and the right audience, the right psychology and consistent messaging through the funnel make that possible.
+
+## Frequently asked questions
+
+### Should I target parents or students for tutoring?
+If the student is under 18, target the parent. If they're 18 or older, target the student.
+
+### What about premed and other graduate prep?
+Premed students over 18 usually don't have disposable income. Test parents against students, or default to parents.
+
+### Can I run one ad to both parents and students?
+No. Mixing audiences confuses Meta about who you want and hurts lead quality. Build separate ad sets.
+
+### How long should my parent ad copy be?
+Long enough to explain what's included and build safety. Parents are risking their child's time and your fee, so more detail helps.
+
+### What do students need to see in an ad?
+A clear outcome, ideally with numbers, plus identity: who they become. They care less about safety than parents do.

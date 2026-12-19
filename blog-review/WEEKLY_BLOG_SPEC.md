@@ -14,16 +14,16 @@ Runs every week. Output: ONE new draft in the review app. Never publish anywhere
 2. **Skip if backlog.** If 2 or more posts are still `draft`, write nothing new. Say so in the run summary.
 3. **Pick the topic.** Read the index doc. Choose a video whose "used in blog" is blank. Prefer: (a) topics with a clear searchable question (how to, why, X for Y), (b) videos with numbers and stories, (c) mix sources over time (Ema coaching, Skool modules, Viktorija YouTube). Group 2 to 3 related transcripts if one is thin. Never reuse a topic already in `posts`.
 4. **Read the transcripts** from the Drive docs. Use only what is in them for claims, numbers and stories. Never invent results, clients or numbers. If a number is unclear, leave it out.
-5. **Write the post** (rules below), fill the template, write it to the app database: `posts/<slug>` with fields:
+5. **Write the post** (rules below). Write the body as `blog-review/posts/<slug>.txt` (format in `build_post.py`), run `python3 blog-review/build_post.py posts/<slug>.txt out/<slug>.json` (it applies the template and checks dashes, banned words and links; fix anything it flags), then write the JSON to the app database with `db_write_files`: `posts/<slug>` with fields:
    `title, slug, week` (e.g. "Week of Dec 22, 2026"), `status: "draft"`, `version: 1`, `createdAt` (ms), `html`, `metaDescription` (under 155 chars), `seoTitle` (under 60 chars), `sources` (list of video titles), `feedback: []`.
 6. **Mark the sources used**: update the index doc lines, "used in blog" = the post slug.
 7. **Run summary** (3 bullets): topic chosen and why, sources used, anything Ema must check (names, numbers, claims).
 
 ## Post rules
-- Format: follow the template and Matt Shiver's structure: category tag, claim-style H1, byline, "Short answer" box, 2 to 3 intro paragraphs, 8 to 12 H2 sections (each H2 is a full claim sentence), mid-page CTA box, 4 to 6 FAQ, author box, disclaimer. About 2,500 to 3,200 words.
+- Format: follow the template and Matt Shiver's structure: category tag, claim-style H1, byline, "Short answer" box, 2 to 3 intro paragraphs, 8 to 12 H2 sections (each H2 is a full claim sentence), mid-page CTA box, 4 to 6 FAQ, author box, disclaimer. Aim for 2,000 to 3,000 words.
 - Open the intro with a specific line about the reader's situation, not a definition.
 - 1 to 2 sentence paragraphs. Bold run-in labels in lists. A table or callout only when it helps.
-- Internal links: link to 2 to 4 earlier posts from `posts` where relevant (use their published URL if `publishedUrl` is set; otherwise skip).
+- Links: NO links anywhere in a post except the free training CTA (https://lp.pacowmedia.com/freetraining). No internal links to other posts, no external links, no "see our other guide" references (Ema, 2026-12-19). `build_post.py` fails the build if any other link appears.
 - Voice: first person, plain, confident, specific numbers, takes a stance.
 - Ema's writing rules, always:
   - No em dashes. Use commas, periods or parentheses.

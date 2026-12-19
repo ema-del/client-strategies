@@ -1,0 +1,119 @@
+slug: how-much-budget-for-facebook-ads
+h1: How Much Budget Do You Need for Facebook Ads? (Plus 4 More Myths That Waste Your Spend)
+seo_title: How Much Budget Do You Need for Facebook Ads?
+meta: You can start Facebook ads at $10 to $50 a day. Here are the five myths about budget, lead quality, ad sets and killing ads too early that keep businesses stuck.
+category: Guide
+sources: You Don't Need a Big Budget for Meta Ads (+ 4 More Myths)
+short: You don't need a big budget. You can start at $10 to $50 a day with the right funnel. The other four myths are that your leads are broke, that you need more ads, that more ad sets help, and that you should kill an ad after two days. Fix your offer, call out the right people, qualify them and give each ad enough spend before you judge it.
+cta_h: Want us to look at your ad account?
+cta_p: Our free training shows the funnels we run at every budget level, from first ad to scale.
+===
+If your ads get leads but nobody buys, you've probably already decided why. "My leads are broke." "I need more ads." "I need more budget."
+
+We've run ads for over 45 businesses and over $5 million in client revenue. The same five myths come up every time. They're also the reason people keep changing the wrong things in their ads and funnel.
+
+## Myth 1: "My leads are cheap, but they're broke"
+
+When someone says leads can't afford it, they usually mean "I don't trust you yet." That's on you to fix, not on them.
+
+Walk through the checklist before you blame lead quality:
+
+- Did your ad call out the right audience?
+- Did you pre-handle objections?
+- Did you ask leads to fill out a survey before they booked?
+- Were they qualified when they got on the call?
+
+If all of that is in place and they still didn't buy, the problem is probably the sales call or the offer. If it's an ad problem, two fixes matter most.
+
+**Fix 1: Call out your audience in the ad.** One ad we love says "How to get your 4.0 into a top school when good enough keeps getting rejected." That names a very specific parent: someone with a high achiever in grades 9 to 12 targeting hard-to-get-into universities.
+
+**Fix 2: Pre-qualify, then qualify further.** One free training page checks a person in 30 seconds. Once they pass, the brand keeps asking questions: what grade, which colleges, what timeline, whether the family will commit to a step-by-step process. Only then do they see the booking link.
+
+Call out the right person and qualify in two steps, and you know that everyone who books is serious.
+
+## Myth 2: "My ads aren't working, so I need more ads"
+
+Usually the offer is the problem.
+
+When a parent clicks on your ad, Meta starts showing them your competitors. Within minutes they've seen five to 10 ads on the same problem. They rank your offer against everything they just saw.
+
+Your offer isn't simply good or bad. It sits somewhere on a spectrum. The targeting, creative and funnel all amplify the offer, so a weak offer won't get saved by better ads.
+
+Run your offer through these questions:
+
+- **Who is the one person you target?** The niche must be clear: parents of 9th to 12th graders, or career-changers in their 30s with savings who want to work remotely.
+- **What is the one problem you solve?**
+- **What is the one solution?** How do you help, and what's unique about your process?
+- **Can you say it in one sentence?** "I help this niche reach this goal, with or without this condition."
+- **What's your guarantee?**
+
+There are two kinds of guarantee. A conditional one asks the client to follow your steps, such as watching content and doing homework, before they can get a refund. An unconditional one gives a 7 to 14 day window for a full or partial refund.
+
+A strong example: "College-bound families with teens in 9th to 12th grade looking to get into an Ivy League or top 20 US college with a proven step-by-step admission strategy. If we don't get you into your top three dream schools, we refund your money."
+
+Fix the offer first. Then the ads have something to amplify.
+
+## Myth 3: "I need a large budget to run ads"
+
+This one is false. Different funnels work at different budgets. You can start at $10, $30 or $50 a day and scale to $100, $300 or $1,000 a day later.
+
+There are three main funnels:
+
+| Funnel | Budget | How it works |
+| Instagram follower funnel | About $10 to $30 a day | Boost your best post or run a video asking people to follow you. Start conversations with new followers, book calls, sign clients. |
+| Instagram DM funnel | About $30 to $50 a day | Promote a free training. People DM you a keyword to get it, you qualify them in conversation, book a call and sign. |
+| Free training funnel | About $100 a day | Promote a free training, collect contact info, let them watch, follow up, book a call and sign. The most automated version. |
+
+The budget rises as you move down the table because leads become higher intent. A DM lead wanted something from you. A follower only followed.
+
+Graduate from one funnel to the next as you grow.
+
+## Myth 4: "More ad sets and more interests get better results"
+
+This is false too. Follow three rules:
+
+- **One campaign per offer.**
+- **One avatar and one pain point per ad.**
+- **One ad set with five to 10 different ads.**
+
+A wider variety of ads in one ad set gives Meta's algorithm a bigger pool to choose from when deciding which ad to show which person.
+
+If you split the same offer into different campaigns, they bid against each other and your cost goes up.
+
+## Myth 5: "It's been two days with no results, so I should kill the ad"
+
+Wrong. Don't judge an ad until it has spent 2x your target cost per booked call.
+
+Our KPI targets:
+
+- **B2C:** around $150 per booked call. Spend at least $300 before judging.
+- **B2B:** around $250 per booked call. Spend at least $500 before judging.
+
+Kill ads too early and you never find a winner.
+
+## What to do instead
+
+Your ads probably aren't the problem. You don't need a huge budget, a complicated account or a panic button on day two.
+
+1. Fix your offer.
+2. Call out the right people in the ad.
+3. Pre-qualify and qualify them before they book.
+4. Run one campaign, one ad set and five to 10 ads.
+5. Give each ad 2x your target cost per call before you decide.
+
+## Frequently asked questions
+
+### How much should I spend per day on Facebook ads?
+Start where your funnel fits. An Instagram follower funnel works at about $10 to $30 a day. A DM funnel works at about $30 to $50. A free training funnel runs around $100 a day.
+
+### How long before I judge a Facebook ad?
+Wait until it has spent 2x your target cost per booked call. For B2C that's about $300. For B2B it's about $500.
+
+### How many ad sets and ads should I run?
+One campaign per offer, one ad set, and five to 10 ads. Each ad gets one avatar and one pain point.
+
+### Why do my leads say they can't afford it?
+Usually it means they don't trust you yet. Check that your ad called out the right audience and that you qualified them before the call.
+
+### What's a good cost per booked call?
+Our targets are around $150 for B2C and $250 for B2B.
