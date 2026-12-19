@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Blog Review</title>
+<meta name="claude:search" content="Review app for weekly blog posts. The newest draft shows first with a live preview, an approve button and a feedback box. Approved posts are kept in a list with a copy-HTML button. Also called a content approval queue or editorial board.">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1c1b19;--mute:#6b675f;--line:#e4e0d6;--accent:#1f5eff;--ok:#17803d;--warn:#b45309;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:650}
+header .sub{color:var(--mute);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px}
+.tab[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr) 340px;gap:16px;padding:16px 20px;align-items:start}
+@media(max-width:1100px){.layout{grid-template-columns:240px minmax(0,1fr)}.side{grid-column:1/-1}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.list{max-height:calc(100vh - 110px);overflow:auto}
+.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}
+.item:last-child{border-bottom:0}
+.item:hover{background:#faf9f5}
+.item[aria-current=true]{background:#eef3ff}
+.item b{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.meta{font-size:12px;color:var(--mute)}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;margin-right:6px}
+.chip.draft{background:#e8efff;color:var(--accent)}
+.chip.changes{background:#fff1dc;color:var(--warn)}
+.chip.approved{background:#e0f5e8;color:var(--ok)}
+.chip.published{background:#ece9e1;color:var(--mute)}
+.main{min-width:0}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar h2{font-size:18px;margin:0;flex:1 1 280px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px;font-weight:550}
+.btn:hover{background:#faf9f5}
+.btn.primary{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.warn{background:var(--warn);border-color:var(--warn);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.info{padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);display:grid;gap:4px}
+.info b{color:var(--ink);font-weight:600}
+.note{background:#fff8e6;border:1px solid #f2dc9b;border-radius:8px;padding:8px 10px;color:#5b4310;margin:12px 16px 0;font-size:13px}
+.preview{padding:16px}
+#pv{display:block;contain:paint;overflow:auto;max-height:calc(100vh - 260px);border:1px solid var(--line);border-radius:8px;background:#fff}
+pre{margin:16px;padding:12px;background:#15140f;color:#e8e6dc;border-radius:8px;overflow:auto;max-height:calc(100vh - 260px);font-size:12px;white-space:pre-wrap;word-break:break-word}
+.side{padding:14px 16px;display:grid;gap:12px}
+.side h3{margin:0;font-size:14px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.fb{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;background:#fbfaf7}
+.fb.done{opacity:.55}
+.fb .meta{margin-bottom:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.empty{padding:40px 20px;text-align:center;color:var(--mute)}
+.hide{display:none!important}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Weekly Blog Review</h1>
+  <span class="sub">CTA: lp.pacowmedia.com/freetraining</span>
+  <div class="tabs" role="group" aria-label="Filter">
+    <button class="tab" data-f="review" aria-pressed="true" id="t-review">To review</button>
+    <button class="tab" data-f="approved" aria-pressed="false" id="t-approved">Approved</button>
+    <button class="tab" data-f="all" aria-pressed="false" id="t-all">All</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="panel list" id="list" aria-label="Posts"></aside>
+  <section class="panel main" id="main">
+    <div class="empty" id="loading">Loading posts...</div>
+    <div id="viewer" class="hide">
+      <div class="bar">
+        <h2 id="v-title"></h2>
+        <button class="btn" id="b-preview">Preview</button>
+        <button class="btn" id="b-code">HTML</button>
+        <button class="btn" id="b-copy">Copy HTML</button>
+      </div>
+      <div class="info" id="v-info"></div>
+      <div class="note hide" id="v-note"></div>
+      <div class="preview" id="v-preview"><div id="pv"></div></div>
+      <pre id="v-code" class="hide"></pre>
+    </div>
+  </section>
+  <aside class="panel side hide" id="side">
+    <h3>Your decision</h3>
+    <div id="s-status" class="meta"></div>
+    <label for="fb" class="meta">Feedback (what to change)</label>
+    <textarea id="fb" placeholder="Example: intro is too long. Add the show-up rate story. Cut section 4."></textarea>
+    <div class="row">
+      <button class="btn warn" id="b-changes">Send feedback</button>
+      <button class="btn primary" id="b-approve">Approve</button>
+    </div>
+    <div id="pub-box" class="hide">
+      <label for="pu" class="meta">GHL funnel page URL (after the VA pastes it)</label>
+      <input type="text" id="pu" placeholder="https://...">
+      <div class="row" style="margin-top:8px"><button class="btn" id="b-published">Mark published</button><button class="btn" id="b-back">Back to review</button></div>
+    </div>
+    <h3>Feedback history</h3>
+    <div id="s-fb" style="display:grid;gap:8px"></div>
+  </aside>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script>
+(function(){
+  var db=null,posts=[],selId=null,filter='review',view='preview',loaded=false;
+  var $=function(i){return document.getElementById(i)};
+  var LABEL={draft:'Needs review',changes:'Changes requested',approved:'Approved',published:'Published'};
+  var shadow=$('pv').attachShadow({mode:'open'});
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function words(h){return String(h||'').replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length}
+  function fmt(t){if(!t)return '';try{return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}catch(e){return ''}}
+  function cur(){for(var i=0;i<posts.length;i++)if(posts[i].id===selId)return posts[i];return null}
+  function inFilter(p){
+    if(filter==='review')return p.status==='draft'||p.status==='changes';
+    if(filter==='approved')return p.status==='approved'||p.status==='published';
+    return true;
+  }
+
+  function render(){
+    var needs=posts.filter(function(p){return p.status==='draft'||p.status==='changes'}).length;
+    var appr=posts.filter(function(p){return p.status==='approved'||p.status==='published'}).length;
+    $('t-review').textContent='To review ('+needs+')';
+    $('t-approved').textContent='Approved ('+appr+')';
+    $('t-all').textContent='All ('+posts.length+')';
+    ['review','approved','all'].forEach(function(f){$('t-'+f).setAttribute('aria-pressed',String(f===filter))});
+
+    var shown=posts.filter(inFilter);
+    if(!cur()||!inFilter(cur())){selId=shown.length?shown[0].id:null}
+    var l=$('list');l.textContent='';
+    if(!shown.length){var e=document.createElement('div');e.className='empty';e.textContent=filter==='review'?'Nothing to review. The next draft shows up here.':'No posts yet.';l.appendChild(e)}
+    shown.forEach(function(p){
+      var b=document.createElement('button');b.className='item';b.setAttribute('aria-current',String(p.id===selId));
+      b.innerHTML='<b></b><span class="chip"></span><span class="meta"></span>';
+      b.children[0].textContent=p.title||'Untitled';
+      b.children[1].className='chip '+p.status;b.children[1].textContent=LABEL[p.status]||p.status;
+      b.children[2].textContent=(p.week||fmt(p.createdAt))+(p.version>1?' · v'+p.version:'');
+      b.addEventListener('click',function(){selId=p.id;render()});
+      l.appendChild(b);
+    });
+    renderViewer();
+  }
+
+  function renderViewer(){
+    var p=cur();
+    $('loading').classList.add('hide');
+    $('viewer').classList.toggle('hide',!p);
+    $('side').classList.toggle('hide',!p);
+    if(!p){if(loaded){$('loading').classList.remove('hide');$('loading').textContent='Pick a post on the left.'}return}
+    $('v-title').textContent=p.title||'Untitled';
+    var src=(p.sources||[]).map(esc).join(' · ')||'none listed';
+    $('v-info').innerHTML=
+      '<div><span class="chip '+esc(p.status)+'">'+esc(LABEL[p.status]||p.status)+'</span> Version <b>'+(p.version||1)+'</b> · <b>'+words(p.html).toLocaleString()+'</b> words · '+esc(p.week||fmt(p.createdAt))+'</div>'+
+      (p.metaDescription?'<div>Meta description: <b>'+esc(p.metaDescription)+'</b></div>':'')+
+      (p.slug?'<div>URL slug: <b>/'+esc(p.slug)+'/</b></div>':'')+
+      '<div>Built from: '+src+'</div>'+
+      (p.publishedUrl?'<div>Live: <b>'+esc(p.publishedUrl)+'</b></div>':'');
+    var n=$('v-note');
+    if(p.changeNote){n.classList.remove('hide');n.textContent='What changed in this version: '+p.changeNote}else n.classList.add('hide');
+
+    var html=p.html||'';
+    if(window.DOMPurify){
+      var clean=DOMPurify.sanitize(html,{FORBID_TAGS:['form','input','textarea','select','button','iframe','script']});
+      shadow.innerHTML='<style>:host{all:initial;display:block}.w{background:#fff;color:#111;padding:8px}</style><div class="w">'+clean+'</div>';
+    }else{
+      shadow.textContent=html.replace(/<[^>]+>/g,' ');
+    }
+    $('v-code').textContent=html;
+    $('v-preview').classList.toggle('hide',view!=='preview');
+    $('v-code').classList.toggle('hide',view!=='code');
+
+    $('s-status').textContent=({draft:'Read it, then approve or tell me what to change.',changes:'Waiting for the revision.',approved:'Approved. Hand the HTML to the VA, then mark it published.',published:'Published.'})[p.status]||'';
+    var open=p.status==='draft'||p.status==='changes';
+    $('b-approve').disabled=!open;$('b-changes').disabled=!open;$('fb').disabled=!open;
+    $('pub-box').classList.toggle('hide',!(p.status==='approved'||p.status==='published'));
+    $('b-published').disabled=p.status==='published';
+    var f=$('s-fb');f.textContent='';
+    var fbs=(p.feedback||[]).slice().reverse();
+    if(!fbs.length){var m=document.createElement('div');m.className='meta';m.textContent='No feedback yet.';f.appendChild(m)}
+    fbs.forEach(function(x){
+      var d=document.createElement('div');d.className='fb'+(x.resolved?' done':'');
+      var mm=document.createElement('div');mm.className='meta';
+      mm.textContent=(x.by||'Ema')+' · v'+(x.v||1)+' · '+fmt(x.at)+(x.resolved?' · fixed':'');
+      var t=document.createElement('div');t.textContent=x.text;
+      d.appendChild(mm);d.appendChild(t);f.appendChild(d);
+    });
+  }
+
+  function save(p,patch){
+    return db.doc('posts/'+p.id).update(patch).catch(function(e){alert2('Could not save: '+(e&&e.message||e))});
+  }
+  function alert2(msg){var n=$('v-note');n.classList.remove('hide');n.textContent=msg}
+
+  $('b-approve').addEventListener('click',function(){var p=cur();if(p)save(p,{status:'approved',approvedAt:Date.now()})});
+  $('b-changes').addEventListener('click',function(){
+    var p=cur();if(!p)return;var t=$('fb').value.trim();
+    if(!t){$('fb').focus();return}
+    var fb=(p.feedback||[]).concat([{text:t,by:'Ema',v:p.version||1,at:Date.now(),resolved:false}]);
+    save(p,{status:'changes',feedback:fb}).then(function(){$('fb').value=''});
+  });
+  $('b-published').addEventListener('click',function(){var p=cur();if(p)save(p,{status:'published',publishedAt:Date.now(),publishedUrl:$('pu').value.trim()})});
+  $('b-back').addEventListener('click',function(){var p=cur();if(p)save(p,{status:'draft'})});
+  $('b-preview').addEventListener('click',function(){view='preview';renderViewer()});
+  $('b-code').addEventListener('click',function(){view='code';renderViewer()});
+  $('b-copy').addEventListener('click',function(){
+    var p=cur();if(!p)return;
+    var done=function(){$('b-copy').textContent='Copied';setTimeout(function(){$('b-copy').textContent='Copy HTML'},1500)};
+    try{navigator.clipboard.writeText(p.html||'').then(done,function(){view='code';renderViewer();alert2('Copy was blocked. Select the HTML tab text and copy it by hand.')})}
+    catch(e){view='code';renderViewer();alert2('Copy was blocked. Select the HTML tab text and copy it by hand.')}
+  });
+  document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){filter=b.getAttribute('data-f');render()})});
+
+  var timer=setTimeout(function(){if(!loaded)$('loading').textContent='Still loading. If this stays, reopen the page while signed in to Claude.'},10000);
+  function start(){
+    if(!(window.claude&&window.claude.use)){$('loading').textContent='This page needs to run inside Claude.';return}
+    window.claude.use('db').then(function(d){
+      if(!d){$('loading').textContent='Sign in to Claude to see the posts.';return}
+      db=d;
+      db.collection('posts').onSnapshot(function(snap){
+        loaded=true;clearTimeout(timer);
+        posts=snap.docs.map(function(s){var x=s.data();return Object.assign({},x,{id:s.id})});
+        posts.sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});
+        render();
+      },function(err){$('loading').textContent='Could not load posts: '+(err&&err.message||err)});
+    });
+  }
+  start();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
