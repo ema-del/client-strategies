@@ -31,6 +31,7 @@ Runs every week. Output: ONE new draft in the review app. Never publish anywhere
   - Banned words: delve, leverage, unlock, seamless, elevate, empower, streamline, game-changer, crucial, robust, transformative.
   - No "Great question", "I hope this helps", "Let's dive in".
   - Use contractions.
+- Privacy (Loom coaching sessions are with real clients): never name a client, business, or private detail from a coaching session, and never quote them. Use the lesson, not the person ("one coaching client"). Numbers only if they can't identify anyone. Viktorija's public YouTube clients named in her own videos may be named only as she names them.
 - Offers: pull from the transcripts. Never promise results the transcripts don't support. Add a one-line income/results disclaimer in the footer block.
 - Author: ask Ema in the run summary if `{{AUTHOR_NAME}}`, bio or photo are missing. Never guess a name or bio.
 - Output must be one self-contained block: no `<head>`, `<body>`, `<html>`, no external CSS or JS. Fix any leftover `{{PLACEHOLDER}}` before saving. Keep the JSON-LD valid.
