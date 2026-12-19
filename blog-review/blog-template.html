@@ -1,0 +1,139 @@
+<!-- Pacow blog post template. Paste into ONE GHL custom code element on a blank funnel page.
+     Fill every {{PLACEHOLDER}}. Repeat the SECTION and FAQ blocks as needed.
+     Set the page title and meta description in the GHL page SEO settings (see SEO TITLE and META in the review app). -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  .pmb-post {
+    --pmb-ink: #14171f;
+    --pmb-text: #2b2f3a;
+    --pmb-mute: #666d7c;
+    --pmb-line: #e3e6ec;
+    --pmb-bg: #ffffff;
+    --pmb-soft: #f4f6fa;
+    --pmb-accent: #1f5eff;
+    --pmb-accent-dark: #1647c7;
+    --pmb-font: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--pmb-font);
+    color: var(--pmb-text);
+    background: var(--pmb-bg);
+    line-height: 1.75;
+    font-size: 18px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .pmb-post *, .pmb-post *::before, .pmb-post *::after { box-sizing: border-box; }
+  .pmb-post__wrap { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+
+  .pmb-post__tag { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pmb-accent); margin: 0 0 14px; }
+  .pmb-post__h1 { font-size: 42px; line-height: 1.15; font-weight: 800; color: var(--pmb-ink); margin: 0 0 18px; letter-spacing: -.02em; }
+  .pmb-post__by { font-size: 14px; color: var(--pmb-mute); margin: 0 0 32px; }
+
+  .pmb-post__short { background: var(--pmb-soft); border-left: 4px solid var(--pmb-accent); border-radius: 0 10px 10px 0; padding: 18px 22px; margin: 0 0 32px; }
+  .pmb-post__short-label { display: block; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--pmb-ink); margin-bottom: 6px; }
+  .pmb-post__short p { margin: 0; font-size: 17px; line-height: 1.65; }
+
+  .pmb-post__p { margin: 0 0 22px; }
+  .pmb-post__h2 { font-size: 29px; line-height: 1.25; font-weight: 800; color: var(--pmb-ink); margin: 52px 0 16px; letter-spacing: -.01em; }
+  .pmb-post a { color: var(--pmb-accent); text-decoration: underline; text-underline-offset: 3px; }
+  .pmb-post a:hover { color: var(--pmb-accent-dark); }
+  .pmb-post strong { color: var(--pmb-ink); font-weight: 700; }
+
+  .pmb-post__list { margin: 0 0 22px; padding-left: 22px; }
+  .pmb-post__list li { margin-bottom: 10px; }
+
+  .pmb-post__callout { background: var(--pmb-soft); border-radius: 12px; padding: 20px 24px; margin: 28px 0; }
+  .pmb-post__callout p { margin: 0; }
+
+  .pmb-post__table-wrap { overflow-x: auto; margin: 0 0 26px; border: 1px solid var(--pmb-line); border-radius: 10px; }
+  .pmb-post__table { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 480px; }
+  .pmb-post__table th { text-align: left; background: var(--pmb-soft); color: var(--pmb-ink); font-weight: 700; padding: 12px 14px; border-bottom: 1px solid var(--pmb-line); }
+  .pmb-post__table td { padding: 12px 14px; border-bottom: 1px solid var(--pmb-line); vertical-align: top; }
+  .pmb-post__table tr:last-child td { border-bottom: 0; }
+
+  .pmb-post__cta { background: var(--pmb-ink); color: #fff; border-radius: 16px; padding: 36px 32px; margin: 56px 0; text-align: center; }
+  .pmb-post__cta-h { font-size: 26px; line-height: 1.25; font-weight: 800; color: #fff; margin: 0 0 12px; }
+  .pmb-post__cta-p { color: #c9cfdb; margin: 0 0 22px; font-size: 17px; line-height: 1.6; }
+  .pmb-post a.pmb-post__btn { display: inline-block; background: var(--pmb-accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 17px; padding: 15px 30px; border-radius: 10px; }
+  .pmb-post a.pmb-post__btn:hover { background: var(--pmb-accent-dark); color: #fff; }
+
+  .pmb-post__faq-q { font-size: 20px; line-height: 1.35; font-weight: 700; color: var(--pmb-ink); margin: 28px 0 8px; }
+  .pmb-post__faq-a { margin: 0; }
+
+  .pmb-post__author { display: flex; gap: 18px; align-items: center; border-top: 1px solid var(--pmb-line); margin-top: 56px; padding-top: 28px; }
+  .pmb-post__author img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: 0 0 72px; }
+  .pmb-post__author p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--pmb-mute); }
+  .pmb-post__author strong { display: block; font-size: 16px; }
+  .pmb-post__fine { font-size: 13px; color: var(--pmb-mute); margin: 28px 0 0; line-height: 1.6; }
+
+  @media (max-width: 768px) {
+    .pmb-post { font-size: 17px; }
+    .pmb-post__wrap { padding: 32px 18px 48px; }
+    .pmb-post__h1 { font-size: 32px; }
+    .pmb-post__h2 { font-size: 24px; margin-top: 40px; }
+    .pmb-post__cta { padding: 28px 20px; }
+    .pmb-post__cta-h { font-size: 22px; }
+  }
+  @media (max-width: 390px) {
+    .pmb-post__h1 { font-size: 28px; }
+    .pmb-post__author { flex-direction: column; text-align: center; }
+  }
+</style>
+
+<article class="pmb-post">
+  <div class="pmb-post__wrap">
+
+    <span class="pmb-post__tag">{{CATEGORY}}</span>
+    <h1 class="pmb-post__h1">{{H1}}</h1>
+    <p class="pmb-post__by">By {{AUTHOR_NAME}} · Updated {{DATE}} · {{READ_MINUTES}} min read</p>
+
+    <div class="pmb-post__short">
+      <span class="pmb-post__short-label">Short answer</span>
+      <p>{{SHORT_ANSWER}}</p>
+    </div>
+
+    <!-- INTRO: 2 to 3 short paragraphs -->
+    <p class="pmb-post__p">{{INTRO_P1}}</p>
+    <p class="pmb-post__p">{{INTRO_P2}}</p>
+
+    <!-- SECTION (repeat 8 to 12 times). H2 is a full claim, not a topic label. -->
+    <h2 class="pmb-post__h2">{{SECTION_CLAIM_HEADING}}</h2>
+    <p class="pmb-post__p">{{SECTION_PARAGRAPH}}</p>
+    <ul class="pmb-post__list">
+      <li><strong>{{LABEL}}:</strong> {{POINT}}</li>
+    </ul>
+    <!-- optional: callout -->
+    <div class="pmb-post__callout"><p><strong>{{CALLOUT_LABEL}}:</strong> {{CALLOUT_TEXT}}</p></div>
+    <!-- optional: table -->
+    <div class="pmb-post__table-wrap">
+      <table class="pmb-post__table">
+        <thead><tr><th>{{COL_1}}</th><th>{{COL_2}}</th><th>{{COL_3}}</th></tr></thead>
+        <tbody><tr><td>{{CELL}}</td><td>{{CELL}}</td><td>{{CELL}}</td></tr></tbody>
+      </table>
+    </div>
+    <!-- END SECTION -->
+
+    <!-- MID-PAGE CTA: after the last body section, before the FAQ -->
+    <div class="pmb-post__cta">
+      <h2 class="pmb-post__cta-h">{{CTA_HEADLINE}}</h2>
+      <p class="pmb-post__cta-p">{{CTA_TEXT}}</p>
+      <a class="pmb-post__btn" href="https://lp.pacowmedia.com/freetraining?utm_source=blog&utm_medium=post&utm_campaign={{SLUG}}">Watch the free training</a>
+    </div>
+
+    <h2 class="pmb-post__h2">Frequently asked questions</h2>
+    <!-- FAQ (repeat 4 to 6 times) -->
+    <h3 class="pmb-post__faq-q">{{QUESTION}}</h3>
+    <p class="pmb-post__faq-a">{{ANSWER}}</p>
+
+    <div class="pmb-post__author">
+      <img src="{{AUTHOR_PHOTO_URL}}" alt="{{AUTHOR_NAME}}">
+      <p><strong>{{AUTHOR_NAME}}</strong>{{AUTHOR_BIO}} <a href="https://lp.pacowmedia.com/freetraining?utm_source=blog&utm_medium=author&utm_campaign={{SLUG}}">Free training</a></p>
+    </div>
+    <p class="pmb-post__fine">{{DISCLAIMER}}</p>
+
+  </div>
+</article>
+
+<!-- SCHEMA (optional but recommended). Fill, then keep the JSON valid. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"{{H1}}","datePublished":"{{ISO_DATE}}","dateModified":"{{ISO_DATE}}","author":{"@type":"Person","name":"{{AUTHOR_NAME}}"},"description":"{{META_DESCRIPTION}}"}
+</script>
