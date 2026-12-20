@@ -58,6 +58,15 @@ The windows end **yesterday**, because today's row is usually incomplete.
 - **Fallback targets:** if a target cell is blank, use the client's BEST MONTH from the script. Only then the generic fallback (CPC <$4, directional only for non-USD accounts).
 - **CPM (Matt, 2026-10-22):** directional only. Never kill or scale on CPM: Meta charges more per impression because it finds buyers better. Use it to compare events or ads (Lead vs Schedule, static vs video). B2B: under $150-200 is fine (Pacow ~$80 is fine; Matt runs $150-160, others $200-300). B2C: over ~$100 is a warning. The old "CPM <$30" target is retired.
 
+## The 3 levers: scale, new ads, kill (Ema, 2026-12-20). Overrides older trigger numbers below.
+
+Three separate decisions. Never mix them.
+1. **Scale (vertical, then horizontal).** Grow one ad set to its trigger, then open a new ad set.
+   - **OLead (Lead event):** trigger = **6-10 leads/day from the ad set**. Under the trigger and CPL at the ad set's target → raise budget (+20% every 2-3 days) until it reaches 6-10 leads/day. At 6-10 leads/day → leave it and launch a new ad set. Repeat.
+   - **OSchedule (Schedule event):** same ladder, trigger = **3 booked calls/day from the ad set**. Count a booking on the **day the person chose the slot** (appointment dateAdded), never the day of the call. Under 3/day and cost per booking at target → +20% budget until 3/day. At 3/day → new ad set.
+2. **New ads (ad fatigue).** For an ad set whose results are slowing and need recovering: add new ads to bring it back. Not a scaling move.
+3. **Kill.** For ads that are simply out of KPI (cost per booking over target after 2x the target in spend, per the kill rules). Not tied to scaling or fatigue.
+
 ## Core scaling rules (from the playbook)
 
 1. **Fix the funnel before the ads.** "Great ads pouring into a leaky funnel still won't make you money." If anything upstream is broken, the action is a fix, not a budget increase.
@@ -500,9 +509,9 @@ Before: bookings per ad from GHL (utm_content on booked contacts). No GHL → as
   3. In target → keep it until **2-3x the CAC target** (cost per new client target, e.g. $1,500 → $3k) before killing it for no sales.
   4. CPL only matters if leads aren't booking (lead to booked weak). Then a fresh ad with high CPL and 0 bookings can go early.
   - Check every ad "with issues" or rejected. Before killing a whole campaign, walk its ladder next to the alternative (core rule 7).
-- Scale, Lead campaigns: the 3 Lead checks (10+ leads/day per ad set, booked + taken, 1+ close in 30 days), T7 and T14. All yes → new ad set with a new test, never touch the original, aim for about 10 ad sets. Check 1 no + CPL under max → +20% budget. CPL at/over max → no bump, fix CPL. Check 2 or 3 no → fix that step.
+- Scale, Lead campaigns: the 3 Lead checks (6-10 leads/day per ad set (Ema, 2026-12-20), booked + taken, 1+ close in 30 days), T7 and T14. All yes → new ad set with a new test, never touch the original, aim for about 10 ad sets. Check 1 no + CPL under max → +20% budget. CPL at/over max → no bump, fix CPL. Check 2 or 3 no → fix that step.
 - **Inside an ad set that hit its trigger:** only kill losers. Never add new ads to it. New ads always go into a new ad set.
-- **Trigger = optimization-event fires per day per ad set** (Matt): about 10/day for Lead, 3-5/day for Schedule (or any booking event). Over that → add ad sets. Same logic for every campaign type, only the number changes because Lead is a cheaper action.
+- **Trigger = optimization-event fires per day per ad set** (Ema, 2026-12-20, see "The 3 levers"): 6-10 leads/day for Lead, 3 booked calls/day for Schedule (counted by the day the slot was chosen). Over that → add ad sets. Same logic for every campaign type, only the number changes because Lead is a cheaper action.
 - All ad sets: frequency over 1.5 on cold → new ad set, not more budget. Raise budget only if CPL stays flat. (Matt, 2026-10-22: on a long-running winner, 30-day frequency ~2 and 7-day ~1.5 is normal; people need to see several ads before they convert.)
 - **Cost per result jumps on a long-running winner (Matt, 2026-10-22):** one or two bad days is not a signal. Check in order:
   1. CPM, frequency, CTR and landing page opt-in rate vs the last 7-30 days. All flat → it's not the ads. Wait 2-3 more days.
@@ -524,6 +533,6 @@ Before: bookings per ad from GHL (utm_content on booked contacts). No GHL → as
 - Default scale = new ad set. More budget only if CPL stays flat. Inside a triggered ad set: kill losers only, never add ads. Exception: a working Lead ad set can be raised +20% at a time up to ~€500/day before the new ad set (B2B / prequalified Lead, Matt 2026-10-22).
 - **Show-up drop (Matt, 2026-10-22):** fix the ads first (cost per call), then test a VSL before the application in GHL as a **70/30 split** (70% to the page that works). Tag which page each contact came from and compare bookings, show-up and closes. The VSL adds friction, so cost per call may rise while show-up and close improve.
 - **Close rate depends on the source (Matt, 2026-10-22):** cold direct-application ads ~10-12%, cold traffic in general ~20-30%, organic / YouTube / community ~50-60%, blended ~30-40%. Judge a client's close rate against the source of the calls, not one flat number.
-- Ad set trigger = event fires per day: about 10 for Lead, 3-5 for Schedule. Same logic for both.
+- Ad set trigger = event fires per day: 6-10 leads for Lead, 3 booked calls for Schedule (by the day the slot was chosen). Same logic for both (Ema, 2026-12-20).
 - Always T7 and T14 side by side (T7 better = improving). T3 only for sudden drops.
 - **Treat the sheet as accurate first** (Ema, 2026-10-21). A blank or 0 is read as a real 0 (no shows, no sales). Don't call it a data gap or "not filled yet" unless Ema says the sheet is behind. Meta or GHL disagreeing with the sheet goes in the tracking recap, not as a reason to doubt the sheet.
