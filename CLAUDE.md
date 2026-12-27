@@ -357,6 +357,8 @@ Before writing anything client-facing, check the client's offer (GrowthOS 90-day
 - No big tables across all clients, no long recap sections. Keep every client block short. Monday's client recaps stay (Monday only).
 - **After the checklist, both days: "Top 3 holding back ROI" per client** (Ema, 2026-10-21). Anything that blocks ROI, ours or the client's (show-up, sales, tracking, page, follow-up, offer). One short line each, biggest first.
 
+**Before every Monday / Wednesday run: send the Pacow ad plan PDF first (Ema, 2026-12-27).** Plan source: `docs/pacow_plan/pacow_ads_plan.html`. Update section 1 ("Where we are") and the date with the fresh Meta + GHL numbers from the run, tick off steps that are done, re-render to `docs/pacow_plan/pacow_ads_plan.pdf` (Playwright `page.pdf`, A4), send it with SendUserFile, then start the reporting. Keep doing this until Ema says the plan is finished.
+
 Ema types **"monday"** or **"wednesday"** (optionally + client names). Run the matching SOP on **all clients**. Source docs: "01. Funnel Reporting" (`1oyWcajslO508zTx_XVAvcOVGw4kgADIcRdZ-ySN5jsQ`) and "02. Media Buying" (`1vn4Gd-ye4jeFymHJrRuN1eTeQRBGasDI7nJvpKLiKT0`). If those docs change, follow the docs.
 
 Read only, as always: findings and actions for Ema, never live changes.
