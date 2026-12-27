@@ -67,6 +67,21 @@ Three separate decisions. Never mix them.
 2. **New ads (ad fatigue).** For an ad set whose results are slowing and need recovering: add new ads to bring it back. Not a scaling move.
 3. **Kill.** For ads that are simply out of KPI (cost per booking over target after 2x the target in spend, per the kill rules). Not tied to scaling or fatigue.
 
+## Higher-budget clients: extra rules (Matt, group call 2026-12-23). Added on top of the 3 levers, never instead of them.
+
+Apply to any client spending about **$5k+/month (~$150+/day)** on Meta, or scaling toward it (today: Pacow; check others every Wednesday). The scaling ladder and triggers above stay the same.
+1. **New ads must grow with spend.** If the budget goes up 3-5x, the number of new ads launched per week goes up about 3-5x too. Spend up with the same old ads = frequency climbs = CPM climbs = cost per call climbs.
+2. **Weekly creative drop.** Every scaling client gets new ads every week, mostly **videos** (not only statics), ready in the bank before they're needed. Flag any scaling account where all live ads are statics, or where nothing new launched in the last 7 days.
+3. **Frequency ~3 (30 days) on cold = refresh signal.** Meta is reshowing the same ads; launch new ones (into the slowing ad set if under trigger, into a new ad set if at trigger).
+4. **Decide on cost per booked call, per ad and per ad set, even on Lead campaigns.** Lead is only the signal we send Meta. CPL is a side metric.
+5. **Over target on cost per call (7-day window):** cut that ad set's budget 20% → wait 2-3 days → still climbing: turn off the ad soaking up the spend, or (if the ad set is under trigger) add new ads. Never jump back to the starting budget in one go.
+6. **Minimum before a new ad set: 3 pixel fires/day in the current one.** Under 3/day, everything new goes into the existing ad set. (Our Lead trigger to open a new ad set stays 6-10 leads/day; Schedule stays 3 bookings/day.)
+7. **New ad set budget = at least 1x cost per result** (CPL €100 → €100/day), then +20% steps until it stops being profitable. Each ad set finds its own ceiling (one may hold $500/day, a small niche $200/day).
+8. **One avatar/niche per ad set once it's proven.** Testing several callouts (tutoring, consultants, training companies) in one test ad set is fine. A winner gets its own ad set with 3-5 ads for that avatar.
+9. **Seasonality: Q4 (Oct-Dec) CPMs are the year's highest, Q1 the cheapest for info/education.** In Q4 don't raise spend to force calls. Kill losers, build the ad bank, plan the launch, relaunch strong Jan 1.
+10. **Per-ad call tracking (Hyros or GHL utm_content) is required above ~$5k/month.** No per-ad cost per call = no kill or scale call on that ad; say so.
+11. **Event choice:** stay on Lead when Schedule's CPM/CPC is much higher (Pacow: ~50% higher). Revisit Schedule once budget is bigger.
+
 ## Core scaling rules (from the playbook)
 
 1. **Fix the funnel before the ads.** "Great ads pouring into a leaky funnel still won't make you money." If anything upstream is broken, the action is a fix, not a budget increase.
