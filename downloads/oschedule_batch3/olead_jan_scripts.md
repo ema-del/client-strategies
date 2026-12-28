@@ -7,7 +7,7 @@ Changes from the "oschedule new scripts (dec 2026)" doc:
 - "Results not typical" line back in Ads 1 and 5 (also add it as small on-screen text whenever Sarah or Alex appear).
 - Ad 7: "in November" instead of "last month". Get Tutoring Club's OK first.
 
-Ad set: **OLead - Jan videos**, €300/day: Ads 1, 2, 4, 5, 6, 7 + 1st video ever + 2 statics. Ad 3 goes to retargeting.
+Ad set: **OLead - Jan videos**, €300/day: Ads 1-7 only. No old ads, no statics.
 
 ---
 

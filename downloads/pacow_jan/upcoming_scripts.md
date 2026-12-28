@@ -28,11 +28,26 @@ None of that. There's a short video on the next page that explains the exact sys
 
 ## 1. Rescue ads for "Jan videos" (use only if it slows down)
 
-Full new scripts, same voice as the 7 videos.
+Our best old ads, matched to the Jan test (same person, same pain, angles already in the test). Already made. Nothing to film.
+
+| # | Ad | Format | Angle |
+|---|---|---|---|
+| R1 | 1st video ever | Video | Proof (7 sales) |
+| R2 | Black notes app "Here's my promise" | Static | Guarantee |
+| R3 | Black tweet "referrals and content alone" | Static | Contrarian |
+| Backup | Video "making $10k+/mo" | Video | Proof |
+| Backup | Young pic "I want to make your ads" | Static | Benefit |
+
+Check each for "2026" or Christmas words before it goes live.
+
+---
+
+## Bank: extra Jan-style video scripts (not rescue, film when you need new ads)
+
 Same person ($10k+ education brands), same pain (referrals), same angle as the winner (guarantee + proof).
 Vika films these in full.
 
-### R1 video · Referrals · `ol_rescue_referrals` · about 40s
+### B1 video · Referrals · `ol_bank_referrals` · about 40s
 
 Do you own an education brand doing $10k a month, where most of your students still come from referrals?
 
@@ -48,7 +63,7 @@ And you don't have to post every day or build a personal brand.
 
 Click below and watch the free training on the page. It shows the exact system, step by step.
 
-### R2 video · Julian · `ol_rescue_julian` · about 45s
+### B2 video · Julian · `ol_bank_julian` · about 45s
 
 This education brand spent $4,000 on ads and made $71,000 back.
 
@@ -62,7 +77,7 @@ I can't promise you the same numbers. But if you own an education brand doing $1
 
 Click below and watch the free training on the page.
 
-### R3 video · Stop posting · `ol_rescue_stopposting` · about 40s
+### B3 video · Stop posting · `ol_bank_stopposting` · about 40s
 
 Stop posting every day to get more students. Here's why.
 
@@ -138,4 +153,4 @@ None of that. There's a short video on the next page that explains the exact sys
 6. "Are you an admissions consultant?"
 
 6 short lines for the callout test (about 10 minutes).
-Plus R1, R2 and R3 in full (about 2 minutes each).
+Bank scripts B1-B3 only when you need more new ads.
