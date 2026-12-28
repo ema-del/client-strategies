@@ -62,8 +62,21 @@ I can't promise you the same numbers. But if you own an education brand doing $1
 
 Click below and watch the free training on the page.
 
-### R3 static · `ol_rescue_xpost2027`
-File: `R3_static_xpost2027.png` ("How education brands doing $10k+/mo fill their calendar in 2027")
+### R3 video · Stop posting · `ol_rescue_stopposting` · about 40s
+
+Stop posting every day to get more students. Here's why.
+
+You can post for months, get likes from other tutors and coaches, and still have the same quiet months. Posting builds a following. It doesn't book calls with parents.
+
+I'm Viktorija Zykas, and we've helped over 55 education brands get students a different way: simple ads that reach the right parents every week, a short page, and a follow-up that gets them on a call.
+
+So here's my offer. If you own an education brand doing $10k a month, we'll help you add 10 to 20 new students every single month. And if we don't break even on your ads, we work for free until we do.
+
+We script your ads. You film them on your phone. We edit them, build your page and your follow-up, and coach you every week.
+
+Click below and watch the free training on the page. It shows the exact system, step by step.
+
+(The old R3 X-post static moves to the format test bank.)
 
 ---
 
@@ -125,4 +138,4 @@ None of that. There's a short video on the next page that explains the exact sys
 6. "Are you an admissions consultant?"
 
 6 short lines for the callout test (about 10 minutes).
-Plus R1 and R2 in full (about 2 minutes each).
+Plus R1, R2 and R3 in full (about 2 minutes each).
