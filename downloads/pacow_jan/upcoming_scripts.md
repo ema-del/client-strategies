@@ -28,15 +28,46 @@ None of that. There's a short video on the next page that explains the exact sys
 
 ## 1. Rescue ads for "Jan videos" (use only if it slows down)
 
-Our best old ads, matched to the Jan test (same person, same pain, angles already in the test). Already made. Nothing to film.
+Built from scratch, matched to the Jan test: same person ($10k+ education brands), same pain (referrals, content), same offer (10-20 students, break even or we work for free), same CTA (free training). Each uses a winning format and one of the Jan angles.
 
-| # | Ad | Format | Angle |
-|---|---|---|---|
-| R1 | 1st video ever | Video | Proof (7 sales) |
-| R2 | Black notes app "Here's my promise" | Static | Guarantee |
-| R3 | Black tweet "referrals and content alone" | Static | Contrarian |
+| # | Ad | Format (from winner) | Angle (from Jan test) | utm_content |
+|---|---|---|---|---|
+| JR-V1 | "I'll put it in writing" | Talking head (1st video ever) | Guarantee | `ol_rescue_inwriting` |
+| JR-V2 | "Referrals got Jon to $4k" | Talking head | Proof (case) | `ol_rescue_jon` |
+| JR1 | Notes app "I'll put it in writing" | Black notes static (promise winner) | Guarantee | `ol_rescue_notes_inwriting` |
+| JR2 | X-post "Don't hire an agency" | Black tweet static (referrals winner) | Contrarian | `ol_rescue_xpost_noagency` |
+| JR3 | Photo + proof boxes | Young pic text boxes (A1 winner) | Proof | `ol_rescue_photo_proof` |
 
-Check each for "2026" or Christmas words before it goes live.
+Files: `downloads/pacow_jan/rescue/JR1_static_notes_inwriting.png`, `JR2_static_xpost_noagency.png`, `JR3_static_photo_proofstack.png`.
+Add 3 at a time (Matt): 2 videos + the best static first.
+
+### JR-V1 · "I'll put it in writing" · Guarantee · about 40s
+
+If you own an education brand doing $10k a month, I'll put this in writing.
+
+We'll help you add 10 to 20 new students every single month. And if we don't break even on your ads, we work for free until we do.
+
+Why would I say that? Because we've already done it for over 55 education brands, from tutoring to test prep to admissions consulting. Sarah added $250,000 in 60 days. Julian turned $4,000 in ads into $71,000.
+
+Here's how it works. We script your ads. You film them on your phone. We edit them, build your page and your follow-up, and coach you every week until those ads bring in paying students.
+
+And you don't have to post every day or wait on referrals for your next student.
+
+Click below and watch the free training on the page. It shows the exact system, step by step.
+(On-screen: "Results not typical")
+
+### JR-V2 · "Referrals got Jon to $4k" · Proof · about 40s
+
+Referrals got Jon to $4,000 a month. Ads got him to $60,000.
+
+Jon had a great program. Parents loved it. But every new student came from word of mouth, so some months were full and some were empty.
+
+We built his ads with him, his page and his follow-up, and coached him every week. In under a year he went from $4,000 a month to $60,000 a month.
+
+I'm Viktorija Zykas, and we've done this for over 55 education brands. I can't promise you Jon's numbers. But if your education brand does $10k a month, here's my offer. We'll help you add 10 to 20 new students every month. And if we don't break even on your ads, we work for free until we do.
+
+Click below and watch the free training on the page.
+(On-screen: "Results not typical")
 
 ---
 
@@ -164,4 +195,4 @@ None of that. There's a short video on the next page that explains the exact sys
 6. "Are you an admissions consultant?"
 
 6 short lines for the callout test (about 10 minutes).
-Bank scripts B1-B3 only when you need more new ads.
+Plus JR-V1 and JR-V2 in full (about 2 minutes each). Bank scripts B1-B3 only when you need more new ads.
