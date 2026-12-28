@@ -28,13 +28,42 @@ None of that. There's a short video on the next page that explains the exact sys
 
 ## 1. Rescue ads for "Jan videos" (use only if it slows down)
 
-Same person, same pain, same angle. New first line only.
+Full new scripts, same voice as the 7 videos.
+Same person ($10k+ education brands), same pain (referrals), same angle as the winner (guarantee + proof).
+Vika films these in full.
 
-| Ad | utm_content | New first line |
-|---|---|---|
-| R1 video | `ol_rescue_referrals` | "Your referrals won't fill your calendar in 2027. Do you own an education brand doing $10k a month?" |
-| R2 video | `ol_rescue_julian` | "This education brand turned $4,000 in ads into $71,000. Do you own one doing $10k a month?" |
-| R3 static | `ol_rescue_xpost2027` | File: `R3_static_xpost2027.png` ("How education brands doing $10k+/mo fill their calendar in 2027") |
+### R1 video · Referrals · `ol_rescue_referrals` · about 40s
+
+Do you own an education brand doing $10k a month, where most of your students still come from referrals?
+
+Then you know how it goes. Great months, quiet months, and no way to turn it up when you need more students.
+
+I'm Viktorija Zykas, and we've helped over 55 education brands fix exactly that.
+
+So here's my offer, plain and simple. We'll help you add 10 to 20 new students every single month. And if we don't break even on your ads, we work for free until we do.
+
+We script your ads. You film them on your phone. We edit them, build your page and your follow-up, and help you launch. Then we coach you every week.
+
+And you don't have to post every day or build a personal brand.
+
+Click below and watch the free training on the page. It shows the exact system, step by step.
+
+### R2 video · Julian · `ol_rescue_julian` · about 45s
+
+This education brand spent $4,000 on ads and made $71,000 back.
+
+Julian had a great program and happy students. But every new student came from referrals. Some months were full, some were dead.
+
+We built his ads with him, his page and his follow-up, and coached him through every number. $4,000 in. $71,000 out.
+
+And he's not the only one. Sarah added $250,000 in 60 days. Alex added $170,000 in 3 months.
+
+I can't promise you the same numbers. But if you own an education brand doing $10k a month, here's my offer. We'll help you add 10 to 20 new students every month. And if we don't break even on your ads, we work for free until we do.
+
+Click below and watch the free training on the page.
+
+### R3 static · `ol_rescue_xpost2027`
+File: `R3_static_xpost2027.png` ("How education brands doing $10k+/mo fill their calendar in 2027")
 
 ---
 
@@ -88,13 +117,12 @@ None of that. There's a short video on the next page that explains the exact sys
 
 ## What Vika films (one sitting, same setup as the 1st video ever)
 
-1. "Your referrals won't fill your calendar in 2027. Do you own an education brand doing $10k a month?"
-2. "This education brand turned $4,000 in ads into $71,000. Do you own one doing $10k a month?"
-3. "Do you sell a program of $2k or more and already get 5+ students a month?"
-4. "Do you have 3 or more tutors or coaches on your team?"
-5. "Are you already spending money on ads for your education business?"
-6. "Do you own a tutoring business?"
-7. "Do you own a test prep business?"
-8. "Are you an admissions consultant?"
+1. "Do you sell a program of $2k or more and already get 5+ students a month?"
+2. "Do you have 3 or more tutors or coaches on your team?"
+3. "Are you already spending money on ads for your education business?"
+4. "Do you own a tutoring business?"
+5. "Do you own a test prep business?"
+6. "Are you an admissions consultant?"
 
-8 short lines. About 10 minutes of filming.
+6 short lines for the callout test (about 10 minutes).
+Plus R1 and R2 in full (about 2 minutes each).
