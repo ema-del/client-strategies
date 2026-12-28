@@ -35,8 +35,6 @@ Our best old ads, matched to the Jan test (same person, same pain, angles alread
 | R1 | 1st video ever | Video | Proof (7 sales) |
 | R2 | Black notes app "Here's my promise" | Static | Guarantee |
 | R3 | Black tweet "referrals and content alone" | Static | Contrarian |
-| Backup | Video "making $10k+/mo" | Video | Proof |
-| Backup | Young pic "I want to make your ads" | Static | Benefit |
 
 Check each for "2026" or Christmas words before it goes live.
 
@@ -96,6 +94,19 @@ Click below and watch the free training on the page. It shows the exact system, 
 ---
 
 ## 2. Callout test (new ad set, €150 a day)
+
+### Rescue ads for the callout test (use only if it slows down)
+
+Our best old ads that open with a callout. Already made. Nothing to film.
+
+| # | Ad | Format | Callout |
+|---|---|---|---|
+| C-R1 | Video "making $10k+/mo" | Video | "Do you own an education business or course making $10k/mo?" |
+| C-R2 | B-roll Vika image | Static | "Own an education brand?" + tutoring, test prep, admissions |
+| C-R3 | Young pic "I want to make your ads" | Static | "If you're an education brand doing $10k-100k/mo..." |
+
+C-R2's sale (Ryan) still needs checking in GHL.
+
 
 Same script. Only the first line changes. That first line is the test.
 
