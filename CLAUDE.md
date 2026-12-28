@@ -360,6 +360,8 @@ Before writing anything client-facing, check the client's offer (GrowthOS 90-day
 
 **Before every Monday / Wednesday run: send the Pacow ad plan PDF first (Ema, 2026-12-27).** Plan source: `docs/pacow_plan/pacow_ads_plan.html`. Update section 1 ("Where we are") and the date with the fresh Meta + GHL numbers from the run, tick off steps that are done, re-render to `docs/pacow_plan/pacow_ads_plan.pdf` (Playwright `page.pdf`, A4), send it with SendUserFile, then start the reporting. Keep doing this until Ema says the plan is finished.
 
+**Open reminder: Pacow callout (niche) test rescues (Ema, 2026-12-28).** At the start of EVERY new conversation or run, first line: remind Ema that the rescue ads for the callout/niche test still need to be made. Build them the way the Jan rescues were built (`downloads/pacow_jan/upcoming_scripts.md`, section 1): from scratch, in winning formats, matched to that ad set's test (callout changes, everything else stays like the 1st video ever), 2 videos + statics, CTA = "click below, watch the short video and book a call with me". Old winners as-is don't count. Keep reminding until Ema says they're done.
+
 Ema types **"monday"** or **"wednesday"** (optionally + client names). Run the matching SOP on **all clients**. Source docs: "01. Funnel Reporting" (`1oyWcajslO508zTx_XVAvcOVGw4kgADIcRdZ-ySN5jsQ`) and "02. Media Buying" (`1vn4Gd-ye4jeFymHJrRuN1eTeQRBGasDI7nJvpKLiKT0`). If those docs change, follow the docs.
 
 Read only, as always: findings and actions for Ema, never live changes.
