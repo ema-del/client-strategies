@@ -298,6 +298,7 @@ Fix top 2-3 together: ROI <now> → <after>
 - No paragraphs, no "what this means" sections. Tables + one-line fixes + verdict.
 - End the run with the recap table: client · verdict · failed gate · #1 ROI leak (× multiplier) · ROI flag.
 - Chat only, never an artifact. Ema's writing rules: no em dashes, no buzzwords, specific numbers.
+- **Write everything for Ema as if a toddler who knows ads is reading it (Ema, 2026-12-28).** Very short lines, one idea per line, plain words, numbered steps. Say what to do now first. No long tables when a list works. Same for PDFs.
 
 ## Client roster
 
