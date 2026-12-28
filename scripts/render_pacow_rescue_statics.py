@@ -39,7 +39,7 @@ for t in ["We help you add 10-20 new students every single month",
           "We script, edit & launch your ads with you, then coach you every week",
           "If your ads don't break even, we work for free until they do"]:
     img.paste(check,(132,int(y)+2)); y=block(img,d,t,font('r',38),217,y,800,'white',1.42)+48
-block(img,d,"Watch the FREE training to see how it works",font('b',38),90,y+60,900,'white',1.35,'c',emo='👇')
+block(img,d,"Watch the short video and book your call",font('b',38),90,y+60,900,'white',1.35,'c',emo='👇')
 img.save(OUT+'/JR1_static_notes_inwriting.png')
 
 # ---- S2: black X-post, Contrarian (winner format: black tweet "referrals and content alone")
@@ -54,7 +54,7 @@ for p in ["Don't hire an agency to run your ads.",
           "We script and edit your ads, build your page and follow-up, and coach you every week.",
           "If your ads don't break even, we work for free until they do."]:
     y=block(img,d,p,font('b',44) if p.startswith("Don't") else f,80,y,920,'white',1.32)+34
-block(img,d,"Watch the free training to see how it works",f,80,y+4,920,'white',1.32,emo='👇')
+block(img,d,"Watch the short video and book your call",f,80,y+4,920,'white',1.32,emo='👇')
 d.text((80,1245),"1 reply",font=font('b',30),fill=(113,118,123)); d.text((1000,1245),"x.com",font=font('b',30),fill=(113,118,123),anchor='ra')
 img.save(OUT+'/JR2_static_xpost_noagency.png')
 
@@ -79,7 +79,7 @@ for sp in [[("$250,000","#5f12f5"),(" added in 60 days","#111")],
 y=pill(540,880,[("Education brands doing $10k+/mo.","white")],44,PUR)-4
 y=pill(540,y,[("We build your ads with you.","white")],44,PUR)+26
 y=block(img,d,"If your ads don't break even, we work for free until they do.",font('s',36),110,y,860,'white',1.35,'c')
-block(img,d,"Watch the free training",font('x',40),110,y+28,860,'white',1.35,'c',emo='👇')
+block(img,d,"Watch the video and book your call",font('x',40),110,y+28,860,'white',1.35,'c',emo='👇')
 d.text((1040,1320),"Results not typical",font=font('r',20),fill=(170,170,170),anchor='rb')
 img.save(OUT+'/JR3_static_photo_proofstack.png')
 print('ok')

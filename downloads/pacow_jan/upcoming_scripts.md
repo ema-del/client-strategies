@@ -28,7 +28,7 @@ None of that. There's a short video on the next page that explains the exact sys
 
 ## 1. Rescue ads for "Jan videos" (use only if it slows down)
 
-Built from scratch, matched to the Jan test: same person ($10k+ education brands), same pain (referrals, content), same offer (10-20 students, break even or we work for free), same CTA (free training). Each uses a winning format and one of the Jan angles.
+Built from scratch, matched to the Jan test: same person ($10k+ education brands), same pain (referrals, content), same offer (10-20 students, break even or we work for free), same CTA as the recorded Jan videos ("click below, watch the short video and book a call with me"). Each uses a winning format and one of the Jan angles.
 
 | # | Ad | Format (from winner) | Angle (from Jan test) | utm_content |
 |---|---|---|---|---|
@@ -53,7 +53,7 @@ Here's how it works. We script your ads. You film them on your phone. We edit th
 
 And you don't have to post every day or wait on referrals for your next student.
 
-Click below and watch the free training on the page. It shows the exact system, step by step.
+Click below, watch the short video and book a call with me.
 (On-screen: "Results not typical")
 
 ### JR-V2 · "Referrals got Jon to $4k" · Proof · about 40s
@@ -66,7 +66,7 @@ We built his ads with him, his page and his follow-up, and coached him every wee
 
 I'm Viktorija Zykas, and we've done this for over 55 education brands. I can't promise you Jon's numbers. But if your education brand does $10k a month, here's my offer. We'll help you add 10 to 20 new students every month. And if we don't break even on your ads, we work for free until we do.
 
-Click below and watch the free training on the page.
+Click below, watch the short video and book a call with me.
 (On-screen: "Results not typical")
 
 ---
@@ -90,7 +90,7 @@ We script your ads. You film them on your phone. We edit them, build your page a
 
 And you don't have to post every day or build a personal brand.
 
-Click below and watch the free training on the page. It shows the exact system, step by step.
+Click below, watch the short video and book a call with me.
 
 ### B2 video · Julian · `ol_bank_julian` · about 45s
 
@@ -104,7 +104,7 @@ And he's not the only one. Sarah added $250,000 in 60 days. Alex added $170,000 
 
 I can't promise you the same numbers. But if you own an education brand doing $10k a month, here's my offer. We'll help you add 10 to 20 new students every month. And if we don't break even on your ads, we work for free until we do.
 
-Click below and watch the free training on the page.
+Click below, watch the short video and book a call with me.
 
 ### B3 video · Stop posting · `ol_bank_stopposting` · about 40s
 
@@ -118,7 +118,7 @@ So here's my offer. If you own an education brand doing $10k a month, we'll help
 
 We script your ads. You film them on your phone. We edit them, build your page and your follow-up, and coach you every week.
 
-Click below and watch the free training on the page. It shows the exact system, step by step.
+Click below, watch the short video and book a call with me.
 
 (The old R3 X-post static moves to the format test bank.)
 
